@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-editorial), Georgia, Cambria, "Times New Roman", serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-sidebar: var(--sidebar);
+  --color-elevated: var(--elevated);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) - 2px);
+  --radius-xl: var(--radius);
+  --radius-2xl: calc(var(--radius) + 4px);
+}
+
+/* Light Theme */
+:root {
+  --radius: 1rem; /* 16px base card corner radius */
+  --background: #f8f8fc;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --elevated: #f3f2f8;
+  --card-foreground: #18181b;
+  --popover: #ffffff;
+  --popover-foreground: #18181b;
+  --foreground: #18181b;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --secondary: #a78bfa;
+  --secondary-foreground: #18181b;
+  --muted: #f1f0f6;
+  --muted-foreground: #71717a;
+  --accent: #f1effa;
+  --accent-foreground: #18181b;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #e11d48;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #7c3aed;
+  --shadow-soft: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px -12px rgba(24, 24, 27, 0.06);
+}
+
+/* Primary Cosmic Dark Theme */
+.dark {
+  --background: #100f19;
+  --sidebar: #13111e;
+  --card: #201e2c;
+  --elevated: #282536;
+  --card-foreground: #f8fafc;
+  --popover: #282536;
+  --popover-foreground: #f8fafc;
+  --foreground: #f8fafc;
+  --primary: #d8b4fe;
+  --primary-foreground: #13111e;
+  --secondary: #a78bfa;
+  --secondary-foreground: #100f19;
+  --muted: #282536;
+  --muted-foreground: #a1a1aa;
+  --accent: #282536;
+  --accent-foreground: #f8fafc;
+  --success: #86efac;
+  --warning: #fcd34d;
+  --danger: #fda4af;
+  --destructive: #fda4af;
+  --destructive-foreground: #13111e;
+  --border: #363246;
+  --input: #363246;
+  --ring: #a78bfa;
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -14px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+/* Subtle cosmic ambient backdrop (very restrained) */
+.nebula-surface {
+  background-image: radial-gradient(
+    900px circle at 12% -10%,
+    color-mix(in srgb, var(--secondary) 9%, transparent),
+    transparent 60%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* FullCalendar theme integration */
+.nebula-calendar {
+  --fc-border-color: var(--border);
+  --fc-button-bg-color: var(--elevated);
+  --fc-button-border-color: var(--border);
+  --fc-button-text-color: var(--foreground);
+  --fc-button-hover-bg-color: var(--accent);
+  --fc-button-hover-border-color: var(--border);
+  --fc-button-active-bg-color: var(--primary);
+  --fc-button-active-border-color: var(--primary);
+  --fc-button-active-text-color: var(--primary-foreground);
+  --fc-today-bg-color: color-mix(in srgb, var(--primary) 10%, transparent);
+  --fc-page-bg-color: transparent;
+  --fc-neutral-bg-color: var(--muted);
+  --fc-list-event-hover-bg-color: var(--accent);
+}
+
+.nebula-calendar .fc-toolbar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.nebula-calendar .fc-button {
+  font-size: 0.78rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.625rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.nebula-calendar .fc-col-header-cell-cushion {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  padding: 0.5rem 0;
+}
+
+.nebula-calendar .fc-event {
+  border: none;
+  border-radius: 0.5rem;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}

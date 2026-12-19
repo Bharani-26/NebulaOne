@@ -1,0 +1,6 @@
+nodeLinker: hoisted
+packageImportMethod: copy
+autoInstallPeers: true
+overrides:
+  magic-string: "0.30.17"
+
